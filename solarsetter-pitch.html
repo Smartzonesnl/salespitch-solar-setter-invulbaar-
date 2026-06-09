@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolarSetter · Salespitch · Installateurs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f5a524'/%3E%3Cg stroke='%2316a34a' stroke-width='2.4' stroke-linecap='round'%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='16' y1='26' x2='16' y2='30'/%3E%3Cline x1='2' y1='16' x2='6' y2='16'/%3E%3Cline x1='26' y1='16' x2='30' y2='16'/%3E%3Cline x1='6' y1='6' x2='9' y2='9'/%3E%3Cline x1='23' y1='23' x2='26' y2='26'/%3E%3Cline x1='26' y1='6' x2='23' y2='9'/%3E%3Cline x1='9' y1='23' x2='6' y2='26'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#16a34a; --green-deep:#0b5e2e; --amber:#f5a524;
+    --sand:#f4efe6; --cream:#fbf8f2; --ink:#16241b; --muted:#5e7065;
+    --card:#ffffff; --line:#e7e0d3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:'Hanken Grotesk',system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(900px 480px at 88% -8%, rgba(245,165,36,.16), transparent 60%),
+      radial-gradient(800px 520px at 0% 4%, rgba(22,163,74,.10), transparent 55%),
+      linear-gradient(180deg,var(--cream),var(--sand));
+    background-attachment:fixed; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- header ---- */
+  header{
+    position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+    gap:14px; padding:12px clamp(16px,4vw,40px);
+    background:rgba(251,248,242,.82); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink)}
+  .sun{width:34px; height:34px; flex:none}
+  .sun .disc{fill:var(--amber)}
+  .sun .ray{stroke:var(--green); stroke-width:2.4; stroke-linecap:round}
+  .wordmark{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:20px; letter-spacing:-.01em}
+  .wordmark span{color:var(--green)}
+  .htag{font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.14em; text-align:right}
+
+  .wrap{max-width:860px; margin:0 auto; padding:0 clamp(16px,4vw,40px)}
+
+  /* ---- hero ---- */
+  .hero{padding:clamp(40px,7vw,72px) 0 clamp(28px,4vw,40px); position:relative; overflow:hidden}
+  .hero-sun{position:absolute; right:-70px; top:-30px; width:280px; height:280px; opacity:.5; pointer-events:none}
+  @media(prefers-reduced-motion:no-preference){ .hero-sun .rays{transform-origin:center; animation:spin 60s linear infinite} }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .eyebrow{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--green-deep); background:rgba(22,163,74,.12); padding:6px 12px; border-radius:999px}
+  h1{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.02em;
+    font-size:clamp(34px,7vw,56px); line-height:1.04; margin:18px 0 12px; max-width:14ch}
+  .sub{font-size:clamp(16px,2.4vw,19px); color:var(--muted); font-weight:600; margin:0}
+  .sub b{color:var(--green-deep)}
+  .scan{display:inline-flex; align-items:center; gap:9px; margin-top:22px; font-size:14px; font-weight:600;
+    color:var(--green-deep); background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px;
+    box-shadow:0 8px 24px -16px rgba(11,94,46,.5)}
+  .scan svg{flex:none}
+
+  /* ---- steps ---- */
+  .steps{padding:8px 0 24px; display:flex; flex-direction:column; gap:22px}
+  .step{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:clamp(20px,3.5vw,30px); box-shadow:0 20px 50px -34px rgba(11,40,22,.5);
+    position:relative;
+  }
+  .step-head{display:flex; align-items:center; gap:16px; margin-bottom:18px}
+  .badge{
+    width:50px; height:50px; flex:none; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 35% 30%, #ffd486, var(--amber));
+    color:#5a3a06; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:22px;
+    box-shadow:0 0 0 6px rgba(245,165,36,.16); position:relative;
+  }
+  .badge::after{content:""; position:absolute; inset:-9px; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(22,163,74,.0), rgba(22,163,74,.0)); }
+  .step-title{font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(18px,2.6vw,23px);
+    letter-spacing:-.01em; text-transform:uppercase; line-height:1.12; margin:0; color:var(--green-deep)}
+
+  .label{font-size:11.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--green);
+    display:flex; align-items:center; gap:7px; margin:22px 0 9px}
+  .label:first-of-type{margin-top:0}
+  .label svg{flex:none}
+  .label.ask{color:#b06b00}
+
+  /* spoken lines */
+  .say{font-size:clamp(16.5px,2.3vw,19px); line-height:1.5; margin:0 0 11px;
+    padding-left:16px; border-left:3px solid rgba(22,163,74,.35)}
+  .say:last-child{margin-bottom:0}
+  .say b{font-weight:800; color:var(--green-deep)}
+  .key{font-weight:800; color:var(--green-deep); background:rgba(245,165,36,.28);
+    border-radius:5px; padding:0 5px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+
+  /* stage directions (don't read aloud) */
+  .cue{display:flex; gap:9px; align-items:flex-start; font-style:italic; color:var(--muted);
+    font-size:14.5px; background:var(--sand); border-radius:12px; padding:10px 13px; margin:12px 0 0}
+  .cue::before{content:"▷"; font-style:normal; color:var(--amber); font-size:12px; line-height:1.6; flex:none}
+
+  /* CTA chips */
+  .cta{display:inline-flex; align-items:center; gap:10px; margin-top:18px;
+    font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(18px,2.6vw,22px);
+    color:#fff; background:linear-gradient(135deg,var(--green),var(--green-deep));
+    padding:13px 20px; border-radius:14px; box-shadow:0 16px 32px -18px rgba(11,94,46,.8)}
+  .cta .sun-mini{width:22px;height:22px;flex:none}
+  .pill{display:inline-flex; align-items:center; gap:8px; margin-top:12px; font-size:13.5px; font-weight:700;
+    color:var(--green-deep); background:rgba(22,163,74,.10); border:1px solid rgba(22,163,74,.25);
+    border-radius:999px; padding:7px 14px}
+
+  /* pricing */
+  .price-row{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:6px 0 4px}
+  @media(max-width:620px){.price-row{grid-template-columns:1fr}}
+  .pc{border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px; background:var(--cream); text-align:left}
+  .pc.lead{background:linear-gradient(160deg,#0b5e2e,#0a3d20); border-color:transparent; color:#eafff1}
+  .pc .pk{font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .pc.lead .pk{color:#9fe7bd}
+  .pc .pv{font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; line-height:1.1; margin:4px 0 2px; color:var(--green-deep)}
+  .pc.lead .pv{color:#fff}
+  .pc .pd{font-size:13px; color:var(--muted)}
+  .pc.lead .pd{color:#bfeccf}
+  .note{font-size:14.5px; color:var(--muted); margin:14px 0 0; line-height:1.5}
+  .note b{color:var(--green-deep)}
+
+  footer{padding:30px 0 50px; text-align:center}
+  .foot-line{display:inline-flex; align-items:center; gap:10px; font-size:13.5px; font-weight:600; color:var(--muted)}
+  .foot-sun{width:18px;height:18px;flex:none}
+  .foot-meta{margin-top:10px; font-size:12px; color:var(--muted); opacity:.8}
+
+  /* reveal */
+  .step{opacity:0; transform:translateY(14px)}
+  .step.in{opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease}
+  @media(prefers-reduced-motion:reduce){ .step{opacity:1; transform:none} }
+
+  @media print{
+    body{background:#fff}
+    header{position:static} .hero-sun,.scan{display:none}
+    .step{opacity:1; transform:none; break-inside:avoid; box-shadow:none; border-color:#ccc}
+    .cta{box-shadow:none}
+    .toolbar,.edit-hint{display:none}
+  }
+  /* --- invulbaar / toolbar --- */
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+  .tb{display:inline-flex; align-items:center; gap:6px; font-family:'Hanken Grotesk',sans-serif; font-weight:700; font-size:13px;
+    cursor:pointer; border-radius:999px; padding:8px 14px; border:1px solid var(--line); background:#fff; color:var(--green-deep); transition:.15s}
+  .tb:hover{border-color:var(--green); color:var(--green)}
+  .tb.primary{background:var(--green); color:#fff; border-color:transparent}
+  .tb.primary:hover{background:var(--green-deep); color:#fff}
+  .tb.primary.on{background:var(--amber); color:#5a3a06}
+  .edit-hint{display:none; margin:16px 0 -4px; font-size:13.5px; font-weight:600; color:#5a3a06;
+    background:rgba(245,165,36,.16); border:1px solid rgba(245,165,36,.45); border-radius:12px; padding:11px 14px}
+  body.editing [contenteditable="true"]{outline:1.5px dashed rgba(22,163,74,.45); outline-offset:3px; border-radius:7px}
+  body.editing [contenteditable="true"]:hover{outline-color:var(--green)}
+  body.editing [contenteditable="true"]:focus{outline:2px solid var(--green); background:rgba(245,165,36,.07)}
+  @media(max-width:560px){ header{flex-wrap:wrap; gap:10px} .toolbar{justify-content:flex-start; width:100%} }
+  @media(max-width:640px){ .hero-sun{display:none} .hero{padding-top:clamp(26px,6vw,40px)} h1{max-width:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">
+    <svg class="sun" viewBox="0 0 32 32" aria-hidden="true">
+      <circle class="disc" cx="16" cy="16" r="7"/>
+      <g class="ray">
+        <line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/>
+        <line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/>
+        <line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/>
+        <line x1="26" y1="6" x2="23" y2="9"/><line x1="9" y1="23" x2="6" y2="26"/>
+      </g>
+    </svg>
+    <span class="wordmark">Solar<span>Setter</span></span>
+  </a>
+  <div class="toolbar">
+    <button class="tb primary" id="btnEdit" type="button">✎ Bewerken</button>
+    <button class="tb" id="btnReset" type="button">↺ Herstel</button>
+    <button class="tb" id="btnPrint" type="button">🖨 Print</button>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="edit-hint" id="editHint">✎ Tik op een zin om hem aan te passen. Je wijzigingen blijven op dit apparaat bewaard.</div>
+
+  <section class="hero">
+    <svg class="hero-sun" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="42" fill="#f5a524"/>
+      <g class="rays" stroke="#16a34a" stroke-width="7" stroke-linecap="round">
+        <line x1="100" y1="14" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="186"/>
+        <line x1="14" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="186" y2="100"/>
+        <line x1="39" y1="39" x2="57" y2="57"/><line x1="143" y1="143" x2="161" y2="161"/>
+        <line x1="161" y1="39" x2="143" y2="57"/><line x1="57" y1="143" x2="39" y2="161"/>
+      </g>
+    </svg>
+    <span class="eyebrow">Salespitch · Installateurs</span>
+    <h1>Lead-opvolging binnen 30 seconden</h1>
+    <p class="sub"><b>Regio Breda</b> · Eerste 5 installateurs · Gratis pilot</p>
+    <div class="scan">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b5e2e" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+      Scan per stap · lees de gemarkeerde woorden · improviseer de rest
+    </div>
+  </section>
+
+  <main class="steps">
+
+    <!-- STAP 1 -->
+    <article class="step">
+      <div class="step-head"><div class="badge">1</div><h2 class="step-title">De opening &amp; het pijnpunt</h2></div>
+
+      <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Jij zegt</div>
+      <p class="say">"Hi, met <b>Daniëlle Hoekstra</b>. Ik bel even <span class="key">heel kort tussendoor</span>."</p>
+      <p class="say">"Ik spreek veel installateurs in de <b>regio Breda</b>. Wat ik steeds hoor: een klant vraagt via Solvari meerdere offertes tegelijk aan. <span class="key">Wie als eerste snel en persoonlijk reageert, maakt de beste indruk.</span>"</p>
+      <p class="say">"Lastig wordt het als de <b>binnendienst het druk heeft</b>, of als een aanvraag <b>'s avonds binnenkomt</b>. Herkenbaar?"</p>
+
+      <div class="cue">Klant: "Ja, dat herkennen wij ook."</div>
+    </article>
+
+    <!-- STAP 2 -->
+    <article class="step">
+      <div class="step-head"><div class="badge">2</div><h2 class="step-title">Valideer &amp; vergroot de pijn</h2></div>
+
+      <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Jij zegt</div>
+      <p class="say">"Ja, ik hoor het <b>echt overal</b> in de regio."</p>
+      <p class="say">"<span class="key">Hoe lossen jullie dat nu op?</span> Als het druk is of er 's avonds een aanvraag binnenkomt: <b>wie pakt dat op? Of blijft het liggen?</b>"</p>
+
+      <div class="cue">Klant legt uit hoe ze het nu doen.</div>
+    </article>
+
+    <!-- STAP 3 -->
+    <article class="step">
+      <div class="step-head"><div class="badge">3</div><h2 class="step-title">Social proof &amp; pilot-strategie</h2></div>
+
+      <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Jij zegt</div>
+      <p class="say">"Duidelijk. Daarom zijn we dit vorig jaar gaan ontwikkelen met een paar grote solar-partijen, die het zat waren om 's avonds zelf nog achter de laptop te kruipen. Dat systeem <span class="key">draait inmiddels als een trein</span>."</p>
+      <p class="say">"Nu rollen we het uit in de <b>regio Breda</b>: ruimte voor <span class="key">5 installateurs om het gratis te testen</span>. Ik bel deze week een paar partijen, want <b>het werkt niet overal zomaar</b>."</p>
+
+      <div class="label ask"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg> Jij vraagt</div>
+      <p class="say">"<b>Hoe komen jullie leads nu binnen?</b> Alleen via Solvari, of ook via je eigen website?"</p>
+
+      <div class="cue">Klant legt uit.</div>
+
+      <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Vervolg</div>
+      <p class="say">"Zal ik een <b>korte videocall</b> inplannen met onze technische collega? <b>Tien minuten is genoeg.</b>"</p>
+      <p class="say">"Past de koppeling, dan sluiten we aan op jullie leadkanalen. Elke aanvraag <span class="key">binnen 30 seconden opgevolgd</span>, zichtbaar in je dashboard. De juiste adviseur krijgt automatisch de afspraak ingeboekt."</p>
+      <p class="say">"<b>Na twee weken stopt het automatisch</b>, tenzij je je assistent wilt houden."</p>
+
+      <div class="cta">
+        <svg class="sun-mini" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#ffd486"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="29"/><line x1="3" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="29" y2="16"/><line x1="7" y1="7" x2="10" y2="10"/><line x1="22" y1="22" x2="25" y2="25"/><line x1="25" y1="7" x2="22" y2="10"/><line x1="10" y1="22" x2="7" y2="25"/></g></svg>
+        <span class="cta-txt">Schikt maandag of woensdag?</span>
+      </div>
+      <div style="margin-top:6px"></div>
+      <span class="pill">📹 <span class="pill-txt">10 min videocall · met onze technische collega</span></span>
+    </article>
+
+    <!-- STAP 4 -->
+    <article class="step">
+      <div class="step-head"><div class="badge">4</div><h2 class="step-title">Klant vraagt: "Wat kost dat?"</h2></div>
+
+      <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Jij zegt</div>
+      <p class="say">"<b>Hele logische vraag.</b> Na die twee weken stopt het sowieso automatisch, <span class="key">je zit nergens aan vast</span>."</p>
+      <p class="say">"De prijs hangt af van je bedrijfsomvang en het aantal leads, maar het begint <span class="key">vanaf €1.850 eenmalig</span> voor de setup en <span class="key">vanaf €197 per maand</span>."</p>
+
+      <div class="price-row">
+        <div class="pc lead"><div class="pk">Eenmalig</div><div class="pv">v.a. €1.850</div><div class="pd">Inrichting &amp; koppeling</div></div>
+        <div class="pc"><div class="pk">Per maand</div><div class="pv">v.a. €197</div><div class="pd">Licentie · maandelijks opzegbaar</div></div>
+      </div>
+
+      <p class="note">De gemiddelde order in jouw sector is <b>€5.500</b>. Vaak verdient de assistent in die twee weken de investering voor het hele jaar er al ruimschoots uit.</p>
+
+      <div class="label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Afsluiter</div>
+      <p class="say">"Maar goed, dat is voor later. Laten we eerst <b>maandag of woensdag in 10 minuten</b> kijken of de koppeling technisch zin heeft voor jullie systeem."</p>
+
+      <div class="cta">
+        <svg class="sun-mini" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#ffd486"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="29"/><line x1="3" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="29" y2="16"/><line x1="7" y1="7" x2="10" y2="10"/><line x1="22" y1="22" x2="25" y2="25"/><line x1="25" y1="7" x2="22" y2="10"/><line x1="10" y1="22" x2="7" y2="25"/></g></svg>
+        <span class="cta-txt">Schikt maandag of woensdag?</span>
+      </div>
+      <div class="cue">Herhaal de vraag. Wacht op het antwoord.</div>
+    </article>
+
+  </main>
+
+  <footer>
+    <span class="foot-line">
+      <svg class="foot-sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#f5a524"/><g stroke="#16a34a" stroke-width="2.6" stroke-linecap="round"><line x1="16" y1="3" x2="16" y2="7"/><line x1="16" y1="25" x2="16" y2="29"/><line x1="3" y1="16" x2="7" y2="16"/><line x1="25" y1="16" x2="29" y2="16"/><line x1="7" y1="7" x2="10" y2="10"/><line x1="22" y1="22" x2="25" y2="25"/><line x1="25" y1="7" x2="22" y2="10"/><line x1="10" y1="22" x2="7" y2="25"/></g></svg>
+      Scan per stap · lees de gemarkeerde woorden · improviseer de rest
+    </span>
+    <div class="foot-meta">SolarSetter · onderdeel van Unlocked II B.V.</div>
+  </footer>
+
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.step').forEach(function(s){io.observe(s);});
+
+  // --- invulbaar: bewerken, opslaan op apparaat, herstellen ---
+  var EDIT_SEL='h1,.sub,.step-title,.say,.cue,.note,.pk,.pv,.pd,.cta-txt,.pill-txt';
+  var els=[].slice.call(document.querySelectorAll(EDIT_SEL));
+  var KEY='solarsetter-pitch-v1';
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');els.forEach(function(el,i){if(saved[i]!=null)el.innerHTML=saved[i];});}catch(e){}
+  function save(){try{var o={};els.forEach(function(el,i){o[i]=el.innerHTML;});localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  els.forEach(function(el){el.addEventListener('input',save);el.addEventListener('blur',save);});
+  var editing=false,btnEdit=document.getElementById('btnEdit'),hint=document.getElementById('editHint');
+  function setEdit(on){editing=on;document.body.classList.toggle('editing',on);
+    if(on)document.querySelectorAll('.step').forEach(function(s){s.classList.add('in');});
+    els.forEach(function(el){el.contentEditable=on?'true':'false';});
+    btnEdit.innerHTML=on?'✓ Klaar':'✎ Bewerken';btnEdit.classList.toggle('on',on);
+    hint.style.display=on?'block':'none';if(!on)save();}
+  btnEdit.addEventListener('click',function(){setEdit(!editing);});
+  document.getElementById('btnReset').addEventListener('click',function(){if(confirm('Alle aanpassingen wissen en terug naar de originele pitch?')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}});
+  document.getElementById('btnPrint').addEventListener('click',function(){window.print();});
+  setEdit(true); // open meteen in invul-modus
+</script>
+</body>
+</html>
